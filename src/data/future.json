@@ -1,0 +1,26 @@
+[
+  {
+    "year": 2035,
+    "name": "Public heat maps everywhere",
+    "category": "Communities",
+    "description": "Imagine neighborhood heat data guiding where cities build shade and cooling centers.",
+    "impact": "Residents could see which investments protect them during heat waves.",
+    "source": null
+  },
+  {
+    "year": 2040,
+    "name": "Community energy reserves",
+    "category": "Energy",
+    "description": "Imagine buildings that share spare electricity during extreme weather.",
+    "impact": "Neighborhoods could keep essential services operating during disruptions.",
+    "source": null
+  },
+  {
+    "year": 2046,
+    "name": "Repairable by design",
+    "category": "Design",
+    "description": "Imagine appliances with public repair guides and parts made to last across generations.",
+    "impact": "Repair could become an ordinary part of using technology.",
+    "source": null
+  }
+]

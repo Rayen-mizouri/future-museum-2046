@@ -1,0 +1,1668 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b14">
+<title>PROJECT MNEMOSYNE — 3D Cyber Escape</title>
+<style>
+:root{--bg:#050b14;--panel:#0a1725;--line:#21445c;--cyan:#56efff;--green:#80ffc2;--red:#ff526d;--gold:#ffd477;--text:#e9f7ff;--muted:#9bb2c7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,sans-serif;overflow:hidden}
+#game{position:fixed;inset:0}canvas{display:block}
+.hud{position:fixed;inset:0;pointer-events:none;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#020813a8,transparent 25%,transparent 70%,#020813a8)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.brand{font-weight:900;letter-spacing:.16em;color:var(--cyan);text-shadow:0 0 18px #56efff88}.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.stat{background:#071421cc;border:1px solid #28536c;border-radius:8px;padding:8px 12px;min-width:100px}.stat small{display:block;color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.12em}.stat b{font:800 19px ui-monospace,monospace}.bottom{display:flex;justify-content:space-between;align-items:end;gap:16px}.mission{max-width:440px;background:#071421cc;border:1px solid #28536c;border-radius:10px;padding:12px 15px}.mission strong{color:var(--green);font:700 11px ui-monospace,monospace;letter-spacing:.15em}.mission p{margin:5px 0 0;color:#c1d3e2;font-size:13px}.help{color:#c2d5e5;font-size:12px;text-align:right;text-shadow:0 2px 8px #000}.crosshair{position:fixed;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}.crosshair:before,.crosshair:after{content:"";position:absolute;background:#c8fbff;box-shadow:0 0 7px var(--cyan)}.crosshair:before{width:2px;height:18px;left:8px}.crosshair:after{height:2px;width:18px;top:8px}
+#prompt{position:fixed;left:50%;top:58%;transform:translateX(-50%);padding:9px 15px;border:1px solid var(--cyan);background:#061522e8;color:var(--cyan);font:700 12px ui-monospace,monospace;border-radius:8px;display:none;pointer-events:none}
+.overlay{position:fixed;inset:0;background:#020711dd;backdrop-filter:blur(8px);display:none;place-items:center;padding:16px;z-index:5;overflow:auto}.overlay.show{display:grid}.modal{width:min(590px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#10263a,#07111d);border:1px solid #39718b;border-radius:17px;padding:25px;box-shadow:0 25px 90px #000c}.tag{font:700 11px ui-monospace,monospace;letter-spacing:.16em;color:var(--green)}h1,h2{line-height:1.1;letter-spacing:-.04em}h1{font-size:clamp(36px,7vw,68px);margin:15px 0}h1 span{color:var(--cyan)}h2{font-size:28px;margin:8px 0 12px}p{color:#b5c8d8}.terminal{white-space:pre-wrap;overflow-wrap:anywhere;background:#030a12;border:1px solid #24485e;padding:14px;border-radius:9px;color:#b9ffdf;font:13px/1.7 ui-monospace,monospace;margin:14px 0}.btn{pointer-events:auto;border:1px solid var(--cyan);background:var(--cyan);color:#04111a;padding:11px 16px;border-radius:8px;font-weight:850;cursor:pointer}.btn.alt{background:transparent;color:var(--cyan)}.btn.red{background:var(--red);border-color:var(--red);color:#1b0610}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.field{width:100%;background:#030a12;border:1px solid #35627a;border-radius:8px;padding:12px;color:white;font:inherit;margin:8px 0 12px}.feedback{min-height:24px;color:var(--gold);font-size:13px}.choice{display:block;padding:11px;border:1px solid var(--line);border-radius:8px;margin:8px 0}.choice input{margin-right:8px;accent-color:var(--cyan)}#toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);background:#061522e8;border:1px solid #38748b;color:#e8faff;border-radius:9px;padding:10px 16px;display:none;z-index:3;text-align:center;max-width:90vw}
+#intro{z-index:7}.small{font-size:12px;color:var(--muted)}@media(max-width:600px){.hud{padding:10px}.top{flex-direction:column}.stats{justify-content:flex-start}.stat{min-width:80px;padding:6px 8px}.stat b{font-size:16px}.bottom{align-items:end}.help{max-width:140px}.mission{max-width:65%}.mission p{font-size:11px}}
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(90, 220, 255, 0.025) 4px
+        );
+    opacity: 0.45;
+}
+
+.hud {
+    background:
+        radial-gradient(ellipse at center, transparent 45%, #02040c66 100%),
+        linear-gradient(180deg, #020813a8, transparent 25%, transparent 70%, #020813a8);
+}
+
+.brand {
+    color: #ff65dc;
+    text-shadow: 0 0 10px #ff35c8, 0 0 25px #9b35ff;
+}
+
+.stat {
+    box-shadow: 0 0 14px #9b35ff22, inset 0 0 12px #56efff0a;
+}
+
+.modal {
+    border-color: #a34cff;
+    box-shadow:
+        0 0 25px #9b35ff44,
+        0 25px 90px #000c;
+}
+#death-notification {
+    position: fixed;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10001;
+    width: min(420px, 90vw);
+    padding: 22px;
+    text-align: center;
+    background: rgba(35, 0, 12, 0.96);
+    border: 2px solid #ff304f;
+    border-radius: 12px;
+    box-shadow: 0 0 35px #ff174455;
+    pointer-events: none;
+    animation: deathPulse 0.35s ease-out;
+}
+
+#death-notification h2 {
+    color: #ff526d;
+    margin: 0 0 8px;
+    font-family: monospace;
+    letter-spacing: 2px;
+}
+
+#death-notification p {
+    color: #fff;
+    margin: 0;
+    font-size: 13px;
+}
+
+@keyframes deathPulse {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* ---- Victory sequence ---- */
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+#flash.go{animation:flash 1.1s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+#win-banner{position:fixed;left:0;right:0;top:20%;text-align:center;pointer-events:none;z-index:8;opacity:0}
+#win-banner b{display:block;font:900 clamp(34px,8vw,96px)/1 system-ui,sans-serif;letter-spacing:.12em;color:#fff;text-shadow:0 0 12px #56efff,0 0 34px #ff35c8,0 0 70px #9b35ff}
+#win-banner small{display:block;margin-top:14px;font:700 clamp(11px,1.6vw,18px) ui-monospace,monospace;letter-spacing:.5em;color:#80ffc2;text-shadow:0 0 12px #80ffc2}
+#win-banner.show{animation:banner 5s ease-out forwards}
+@keyframes banner{0%{opacity:0;transform:scale(2.4);filter:blur(14px);letter-spacing:.7em}12%{opacity:1;transform:scale(1);filter:blur(0);letter-spacing:.12em}80%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.12);filter:blur(6px)}}
+body.victory .hud,body.victory .crosshair,body.victory #prompt,body.victory #toast{opacity:0!important;transition:opacity .8s}
+.overlay.win{background:linear-gradient(180deg,transparent 35%,#020711e6 100%);backdrop-filter:none;place-items:end center}
+.overlay.win .modal{animation:winModal .9s cubic-bezier(.2,.9,.2,1) both;border-color:#80ffc2;box-shadow:0 0 40px #56efff55,0 0 90px #ff35c844,0 25px 90px #000c}
+@keyframes winModal{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
+.overlay.win #result-title{background:linear-gradient(90deg,#80ffc2,#56efff,#ff65dc,#80ffc2);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+@media(prefers-reduced-motion:reduce){#win-banner.show{animation:none;opacity:1}#flash.go{animation:none}.overlay.win #result-title{animation:none}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div class="hud">
+ <div class="top">
+  <div class="brand">✳ MNEMOSYNE // 3D ARCHIVE</div>
+  <div class="stats">
+   <div class="stat"><small>TIME LEFT</small><b id="timer">03:00</b></div>
+   <div class="stat"><small>DATA SHARDS</small><b id="shards">0 / 3</b></div>
+   <div class="stat"><small>INTEGRITY</small><b id="integrity">100%</b></div>
+   <button class="btn alt" id="snd" type="button" aria-label="Toggle sound" title="Sound (M)">🔊</button>
+   <button class="btn alt" id="fs" type="button" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+  </div>
+ </div>
+ <div class="bottom">
+  <div class="mission"><strong id="objective">MISSION OBJECTIVE</strong><p id="mission-text">Explore the archive. Recover all three data shards.</p></div>
+  <div class="help">WASD / ZQSD : MOVE<br>MOUSE : LOOK AROUND<br>SHIFT : SPRINT · E : INTERACT<br>ESC : RELEASE MOUSE</div>
+ </div>
+</div>
+<div id="flash"></div><div id="win-banner"><b>ARCHIVE SAVED</b><small>MNEMOSYNE ONLINE // MISSION COMPLETE</small></div>
+<div class="crosshair"></div><div id="prompt">[ E ] ACCESS TERMINAL</div><div id="toast"></div>
+
+<div class="overlay show" id="intro"><div class="modal">
+ <div class="tag">EMERGENCY BROADCAST // YEAR 2089</div>
+ <h1>THE LAST<br><span>ARCHIVIST.</span></h1>
+ <p>MNEMOSYNE, the museum's preservation AI, has been corrupted. In three minutes, humanity's archive will be erased. You are the last archivist still connected.</p>
+ <div class="terminal">THREAT: MNEMOSYNE / CORRUPTION MODE
+ARCHIVE INTEGRITY: 12%
+OBJECTIVE: RECOVER 3 DATA SHARDS
+CORE ACCESS: LOCKED</div>
+ <p>Explore the 3D archive, avoid hostile data entities, solve the three cybersecurity challenges and reach the central core.</p>
+ <p class="small">Desktop recommended. Three.js is bundled locally, so no external service is needed.</p>
+ <div class="actions"><button class="btn" id="begin">ENTER THE ARCHIVE</button></div>
+</div></div>
+
+<div class="overlay" id="puzzle"><div class="modal">
+ <div class="tag" id="puzzle-tag">SECURITY TERMINAL</div><h2 id="puzzle-title">Terminal</h2>
+ <div id="puzzle-body"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="actions"><button class="btn alt" id="close-puzzle">Close terminal</button></div>
+</div></div>
+
+<div class="overlay" id="ending"><div class="modal">
+ <div class="tag">PARKOUR COMPLETE // VICTORY</div>
+<h2 style="color:#80ffc2">YOU WON!</h2>
+<p>You completed the parkour, recovered all three data shards and reached the central core. The archive is now within your control.</p>
+<h2>The final protocol</h2>
+ <p>You recovered all three fragments. The logs reveal that MNEMOSYNE was built to preserve humanity's memory. Its preservation protocol was altered.</p>
+ <div class="terminal">SHARD 01 : MEMORY
+SHARD 02 : PORT 443
+SHARD 03 : 203.0.113.45
+ORIGINAL DIRECTIVE : PRESERVE HUMAN HISTORY</div>
+ <p>Choose the fate of the archive.</p>
+ <div class="actions"><button class="btn" id="restore">RESTORE MNEMOSYNE</button><button class="btn red" id="contain">QUARANTINE THE CORE</button></div>
+</div></div>
+
+<div class="overlay" id="result"><div class="modal">
+ <div class="tag">MISSION REPORT</div><h2 id="result-title">Mission complete</h2><p id="result-copy"></p><div class="terminal" id="result-stats"></div>
+ <div class="actions"><button class="btn" id="again">PLAY AGAIN</button></div>
+</div></div>
+
+<script src="./three.min.js"></script>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+if(!window.THREE){$("intro").classList.add("show");$("begin").disabled=true;$("begin").textContent="3D ENGINE FAILED TO LOAD";return}
+const THREE=window.THREE,root=$("game");
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x050c17);scene.fog=new THREE.FogExp2(0x071321,.027);
+const camera=new THREE.PerspectiveCamera(76,innerWidth/innerHeight,.1,150);camera.position.set(0,1.7,13);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0x9ddfff,0x101522,1.25));
+const keyLight=new THREE.PointLight(0x54e7ff,28,55);keyLight.position.set(0,8,0);scene.add(keyLight);
+const redLight=new THREE.PointLight(0xff254f,15,30);redLight.position.set(0,5,-12);scene.add(redLight);
+const purpleLight = new THREE.PointLight(0x9b35ff, 35, 45);
+purpleLight.position.set(-13, 6, 0);
+scene.add(purpleLight);
+
+const pinkLight = new THREE.PointLight(0xff35c8, 30, 45);
+pinkLight.position.set(14, 5, -8);
+scene.add(pinkLight);
+
+const blueLight = new THREE.PointLight(0x00eaff, 24, 40);
+blueLight.position.set(0, 7, 17);
+scene.add(blueLight);
+
+
+const mats={
+ floor:new THREE.MeshStandardMaterial({color:0x0b1b2a,metalness:.55,roughness:.42}),
+ wall: new THREE.MeshStandardMaterial({
+    color: 0x21152f,
+    emissive: 0x190925,
+    emissiveIntensity: 0.8,
+    metalness: 0.72,
+    roughness: 0.3
+}),
+ trim:new THREE.MeshStandardMaterial({color:0x56eaff,emissive:0x14758a,emissiveIntensity:1.5,metalness:.3}),
+ dark:new THREE.MeshStandardMaterial({color:0x07111d,metalness:.7,roughness:.35}),
+ red:new THREE.MeshStandardMaterial({color:0xff385d,emissive:0x8f102a,emissiveIntensity:1.8}),
+ green:new THREE.MeshStandardMaterial({color:0x75ffc2,emissive:0x14784f,emissiveIntensity:1.5}),
+ gold:new THREE.MeshStandardMaterial({color:0xffd477,emissive:0x8a5a14,emissiveIntensity:1.2}),
+ purple: new THREE.MeshStandardMaterial({
+    color: 0x9b35ff,
+    emissive: 0x6415bd,
+    emissiveIntensity: 2.5,
+    metalness: 0.5,
+    roughness: 0.25
+}),
+magenta: new THREE.MeshStandardMaterial({
+    color: 0xff35c8,
+    emissive: 0xb50079,
+    emissiveIntensity: 2.2
+}),
+hologram: new THREE.MeshBasicMaterial({
+    color: 0x56efff,
+    transparent: true,
+    opacity: 0.17,
+    side: THREE.DoubleSide
+}),
+};
+function box(w,h,d,mat,x,y,z,shadow=true){
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+    m.position.set(x,y,z);
+    m.castShadow=shadow;
+    m.receiveShadow=true;
+    scene.add(m);
+    return m;
+}
+
+function lineBox(w,h,d,x,y,z){
+    return box(w,h,d,mats.trim,x,y,z,false);
+}
+for (let x = -18; x <= 18; x += 6) {
+    box(0.09, 7, 0.09, mats.magenta, x, 5, -20.65, false);
+    box(0.09, 7, 0.09, mats.purple, x, 5, 20.65, false);
+}
+
+for (let z = -18; z <= 18; z += 6) {
+    box(0.09, 7, 0.09, mats.purple, -20.65, 5, z, false);
+    box(0.09, 7, 0.09, mats.magenta, 20.65, 5, z, false);
+}
+box(42,.5,42,mats.floor,0,-.35,0);
+box(42,12,.5,mats.wall,0,5.6,-21);box(42,12,.5,mats.wall,0,5.6,21);
+box(.5,12,42,mats.wall,-21,5.6,0);box(.5,12,42,mats.wall,21,5.6,0);
+for(let x=-18;x<=18;x+=6){lineBox(.08,.08,41,x,.02,0);box(.13,10,.13,mats.dark,x,5.1,-20.5);box(.13,10,.13,mats.dark,x,5.1,20.5)}
+for(let z=-18;z<=18;z+=6){lineBox(41,.08,.08,0,.02,z)}
+for(let x=-18;x<=18;x+=6){box(.22,.25,41,mats.dark,x,10.7,0);box(.08,.04,36,mats.trim,x,10.52,0,false)}
+const obstacles=[];
+function partition(x,z,w,d,h=4.5){
+    const o=box(w,h,d,mats.wall,x,h/2,z);
+    obstacles.push({x,z,w,d,h});
+    box(w+.06,.08,d+.06,mats.trim,x,h+.05,z,false);
+}
+partition(-8,1,.55,22);partition(0,-9,17,.55);partition(8,5,.55,20);partition(0,10,12,.55);partition(-15,-9,10,.55);partition(15,-11,10,.55);
+for(const [x,z] of [[-17,-17],[17,-17],[-17,17],[17,17],[-11,11],[11,-2]]){box(1.1,8,1.1,mats.dark,x,4,z);box(1.2,.12,1.2,mats.trim,x,7.9,z,false)}
+const coreGroup = new THREE.Group();
+coreGroup.position.set(15, 3.2, 17);
+scene.add(coreGroup);
+const pedestal=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.8,1.2,12),mats.dark);pedestal.position.y=.25;pedestal.castShadow=true;coreGroup.add(pedestal);
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,2),new THREE.MeshStandardMaterial({color:0x56eaff,emissive:0x147b9b,emissiveIntensity:2,metalness:.5,roughness:.18,transparent:true,opacity:.92}));core.position.y=3;coreGroup.add(core);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.4,.045,8,80),mats.trim);ring.rotation.x=Math.PI/2;ring.position.y=1.3;coreGroup.add(ring);
+const coreRing2=ring.clone();coreRing2.scale.set(.75,.75,.75);coreRing2.rotation.x=1.1;coreRing2.position.y=3;coreGroup.add(coreRing2);
+const energyRings = [];
+
+for (let i = 0; i < 5; i++) {
+    const geometry = new THREE.TorusGeometry(
+        2.8 + i * 0.22,
+        0.018,
+        8,
+        100
+    );
+
+    const material = new THREE.MeshBasicMaterial({
+        color: i % 2 === 0 ? 0xff35c8 : 0x56efff,
+        transparent: true,
+        opacity: 0.7
+    });
+
+    const r = new THREE.Mesh(geometry, material);
+
+    r.position.y = 2.8;
+    r.rotation.x = Math.PI / 2 + i * 0.18;
+    r.rotation.z = i * 0.4;
+
+    coreGroup.add(r);
+    energyRings.push(r);
+}
+
+const coreLight = new THREE.PointLight(0x56efff, 45, 18);
+coreLight.position.set(0, 3, 0);
+coreGroup.add(coreLight);
+
+const parkourPlatforms = [];
+
+const parkourSafeZones = [
+    { x: 0, z: 16, radius: 2.2 }
+];
+
+function isInParkourSafeZone(x, z) {
+    return parkourSafeZones.some(zone =>
+        Math.hypot(x - zone.x, z - zone.z) < zone.radius
+    );
+}
+
+const parkourMaterials = {
+    body: new THREE.MeshStandardMaterial({
+        color: 0x263344,
+        metalness: 0.85,
+        roughness: 0.38
+    }),
+
+    top: new THREE.MeshStandardMaterial({
+        color: 0x46566a,
+        metalness: 0.75,
+        roughness: 0.48
+    }),
+
+    edge: new THREE.MeshStandardMaterial({
+        color: 0x9b35ff,
+        emissive: 0x6415bd,
+        emissiveIntensity: 0.8,
+        metalness: 0.6,
+        roughness: 0.3
+    }),
+
+    support: new THREE.MeshStandardMaterial({
+        color: 0x111c2b,
+        metalness: 0.9,
+        roughness: 0.35
+    })
+};
+
+const parkourLayout = [
+    [-3,  16, 1.2],
+    [-7,  16, 1.7],
+    [-11, 16, 2.2],
+    [-14, 14, 2.6],
+    [-14, 14, 3.0],
+    [-17, 10, 3.3],
+    [-17,  5, 3.7],
+    [-17,  0, 4.1],
+    [-17,-10, 4.9],
+    [-15,-14, 5.2],
+    [-11,-17, 4.9],
+    [-6, -18, 4.6],
+    [-1, -18, 4.3],
+    [ 4, -18, 4.0],
+    [ 9, -17, 3.7],
+    [14, -15, 3.4],
+    [18, -11, 3.1],
+    [18,  -1, 2.5],
+    [18,   4, 2.8],
+    [17,   9, 3.1],
+    [15,  13, 3.4],
+    [15, 17, 2.8]
+];
+
+function platformOverlapsWall(x, z, w, d, top, thickness) {
+    const bottom = top - thickness;
+
+    for (const wall of obstacles) {
+        const wallHeight = wall.h ?? 4.5;
+
+        const overlapsHorizontally =
+            x + w / 2 > wall.x - wall.w / 2 &&
+            x - w / 2 < wall.x + wall.w / 2 &&
+            z + d / 2 > wall.z - wall.d / 2 &&
+            z - d / 2 < wall.z + wall.d / 2;
+
+        const overlapsVertically = bottom < wallHeight && top > 0;
+
+        if (overlapsHorizontally && overlapsVertically) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function findValidPlatformPosition(x, z, top, w, d, thickness) {
+    const offsets = [
+        [0, 0],
+        [3, 0], [-3, 0],
+        [0, 3], [0, -3],
+        [3, 3], [-3, 3],
+        [3, -3], [-3, -3],
+        [6, 0], [-6, 0],
+        [0, 6], [0, -6]
+    ];
+
+    for (const [dx, dz] of offsets) {
+        const newX = x + dx;
+        const newZ = z + dz;
+
+        if (
+    Math.abs(newX) + w / 2 > 19.5 ||
+    Math.abs(newZ) + d / 2 > 19.5
+) {
+    continue;
+}
+
+        if (isInParkourSafeZone(newX, newZ)) {
+            continue;
+        }
+
+        if (!platformOverlapsWall(newX, newZ, w, d, top, thickness)) {
+            return { x: newX, z: newZ };
+        }
+    }
+
+    console.warn("No valid position found for parkour platform:", x, z);
+    return null;
+}
+
+parkourLayout.forEach(([originalX, originalZ, top], i) => {
+    const w = 3.2;
+    const d = 3.2;
+    const thickness = 0.45;
+
+    const position = findValidPlatformPosition(
+        originalX,
+        originalZ,
+        top,
+        w,
+        d,
+        thickness
+    );
+
+    if (!position) return;
+
+    const { x, z } = position;
+
+    const group = new THREE.Group();
+    group.position.set(x, top, z);
+    scene.add(group);
+
+    const body = new THREE.Mesh(
+        new THREE.BoxGeometry(w, thickness, d),
+        parkourMaterials.body
+    );
+
+    body.position.y = -thickness / 2;
+    body.castShadow = true;
+    body.receiveShadow = true;
+    group.add(body);
+
+    const surface = new THREE.Mesh(
+        new THREE.BoxGeometry(w - 0.12, 0.045, d - 0.12),
+        parkourMaterials.top
+    );
+
+    surface.position.y = -0.0225;
+    surface.receiveShadow = true;
+    group.add(surface);
+
+    const stripHeight = 0.035;
+    const stripY = 0.006;
+
+    const front = new THREE.Mesh(
+        new THREE.BoxGeometry(w, stripHeight, 0.055),
+        parkourMaterials.edge
+    );
+
+    front.position.set(0, stripY, -d / 2 + 0.025);
+    group.add(front);
+
+    const back = front.clone();
+    back.position.z = d / 2 - 0.025;
+    group.add(back);
+
+    const left = new THREE.Mesh(
+        new THREE.BoxGeometry(0.055, stripHeight, d),
+        parkourMaterials.edge
+    );
+
+    left.position.set(-w / 2 + 0.025, stripY, 0);
+    group.add(left);
+
+    const right = left.clone();
+    right.position.x = w / 2 - 0.025;
+    group.add(right);
+
+    const support = new THREE.Mesh(
+        new THREE.BoxGeometry(w * 0.55, 0.22, d * 0.55),
+        parkourMaterials.support
+    );
+
+    support.position.y = -0.285;
+    support.castShadow = true;
+    group.add(support);
+
+    const label = makeLabel(
+        "PLATFORM // " + String(i + 1).padStart(2, "0")
+    );
+
+    label.position.set(0, 0.85, 0);
+    label.scale.set(1.5, 0.28, 1);
+    group.add(label);
+
+    parkourPlatforms.push({
+        x,
+        z,
+        top,
+        w,
+        d,
+        thickness
+    });
+});
+
+function parkourContains(x, z, p, margin = 0) {
+
+    return (
+        Math.abs(x - p.x) <= p.w / 2 + margin &&
+        Math.abs(z - p.z) <= p.d / 2 + margin
+    );
+}
+
+function parkourPlayerCollides(x, z) {
+
+    const feet = player.y - 1.7;
+    const head = player.y + 0.15;
+    const radius = 0.35;
+
+    for (const p of parkourPlatforms) {
+
+        const bottom = p.top - p.thickness;
+
+        if (
+            feet >= p.top - 0.45 ||
+            head <= bottom
+        ) {
+            continue;
+        }
+
+        const closestX = Math.max(
+            p.x - p.w / 2,
+            Math.min(x, p.x + p.w / 2)
+        );
+
+        const closestZ = Math.max(
+            p.z - p.d / 2,
+            Math.min(z, p.z + p.d / 2)
+        );
+
+        const dx = x - closestX;
+        const dz = z - closestZ;
+
+        if (dx * dx + dz * dz < radius * radius) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function parkourEnemyCollides(x, z, radius = 0.45, enemyY = 1.2) {
+
+    const enemyTop = enemyY + 0.65;
+
+    return parkourPlatforms.some(p => {
+
+        const platformBottom = p.top - p.thickness;
+
+        if (platformBottom > enemyTop) {
+            return false;
+        }
+
+        return parkourContains(x, z, p, radius);
+    });
+}
+
+const originalCollides = collides;
+
+collides = function(x, z) {
+
+    if (parkourPlayerCollides(x, z)) {
+        return true;
+    }
+
+    return originalCollides(x, z);
+};
+
+const originalEnemyCollides = enemyCollides;
+
+enemyCollides = function(x, z, ...args) {
+
+    if (
+        typeof x === "number" &&
+        typeof z === "number" &&
+        parkourEnemyCollides(x, z, 0.45, 1.2)
+    ) {
+        return true;
+    }
+
+    return originalEnemyCollides(x, z, ...args);
+};
+
+const particleCount = 1200;
+const particlePositions = new Float32Array(particleCount * 3);
+const particleSpeeds = [];
+
+for (let i = 0; i < particleCount; i++) {
+    particlePositions[i * 3] = (Math.random() - 0.5) * 39;
+    particlePositions[i * 3 + 1] = Math.random() * 10;
+    particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 39;
+
+    particleSpeeds.push(0.3 + Math.random() * 1.2);
+}
+
+const particleGeometry = new THREE.BufferGeometry();
+particleGeometry.setAttribute(
+    "position",
+    new THREE.BufferAttribute(particlePositions, 3)
+);
+
+const particleMaterial = new THREE.PointsMaterial({
+    color: 0x8bdbff,
+    size: 0.055,
+    transparent: true,
+    opacity: 0.85,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+});
+
+const particles = new THREE.Points(
+    particleGeometry,
+    particleMaterial
+);
+
+scene.add(particles);
+
+function animateParticles(dt) {
+    const positions = particleGeometry.attributes.position.array;
+
+    for (let i = 0; i < particleCount; i++) {
+        const index = i * 3;
+
+        positions[index + 1] += particleSpeeds[i] * dt;
+        positions[index] += Math.sin(
+            performance.now() * 0.0005 + i
+        ) * 0.001;
+
+        if (positions[index + 1] > 10) {
+            positions[index + 1] = 0;
+            positions[index] = (Math.random() - 0.5) * 39;
+            positions[index + 2] = (Math.random() - 0.5) * 39;
+        }
+    }
+
+    particleGeometry.attributes.position.needsUpdate = true;
+    particles.rotation.y += dt * 0.012;
+}
+const terminals = [
+    {
+        id: "crypto",
+        label: "CIPHER ",
+        pos: new THREE.Vector3(-15, 5.2, -14),
+        done: false,
+        color: 0x56eaff
+    },
+    {
+        id: "network",
+        label: "NETWATCH ",
+        pos: new THREE.Vector3(15, 3.4, 13),
+        done: false,
+        color: 0xffd477
+    },
+    {
+        id: "forensics",
+        label: "FORENSICS ",
+        pos: new THREE.Vector3(-14, 3.0, 14),
+        done: false,
+        color: 0x80ffc2
+    }
+];
+function makeTerminal(t){
+ const g=new THREE.Group();g.position.copy(t.pos);scene.add(g);
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(.75,.9,.65,8),mats.dark);base.position.y=.32;base.castShadow=true;g.add(base);
+ const screen=new THREE.Mesh(new THREE.BoxGeometry(1.25,1.25,.12),new THREE.MeshStandardMaterial({color:t.color,emissive:t.color,emissiveIntensity:1.7,transparent:true,opacity:.78}));screen.position.set(0,1.45,0);g.add(screen);
+ const frame=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.4,.08),mats.trim);frame.position.set(0,1.45,-.08);g.add(frame);
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1.7,8),new THREE.MeshBasicMaterial({color:t.color,transparent:true,opacity:.35}));beam.position.y=2.1;g.add(beam);
+ const labelSprite=makeLabel(t.label);labelSprite.position.set(0,2.65,0);g.add(labelSprite);
+ t.group=g;t.screen=screen;
+}
+function makeLabel(text){const c=document.createElement("canvas");c.width=512;c.height=96;const x=c.getContext("2d");x.fillStyle="#061522";x.fillRect(0,0,512,96);x.strokeStyle="#56efff";x.lineWidth=4;x.strokeRect(3,3,506,90);x.fillStyle="#c8fbff";x.font="bold 36px monospace";x.textAlign="center";x.fillText(text,256,61);const tex=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));s.scale.set(3.2,.6,1);return s}
+terminals.forEach(makeTerminal);
+const enemies = [];
+const ENEMY_COUNT = 14;
+
+for (let i = 0; i < ENEMY_COUNT; i++) {
+
+    const g = new THREE.Group();
+
+    const orb = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.55, 1),
+        mats.red
+    );
+
+    g.add(orb);
+
+    for (let k = 0; k < 3; k++) {
+
+        const r = new THREE.Mesh(
+            new THREE.TorusGeometry(
+                0.78 + k * 0.13,
+                0.025,
+                6,
+                32
+            ),
+            mats.red
+        );
+
+        r.rotation.x = Math.PI / 2 + k * 0.5;
+        g.add(r);
+    }
+
+    let spawnX = 0;
+    let spawnZ = 0;
+    let validPosition = false;
+
+    for (let attempt = 0; attempt < 200; attempt++) {
+
+        const x = THREE.MathUtils.randFloat(-18, 18);
+        const z = THREE.MathUtils.randFloat(-18, 18);
+
+        if (
+            !enemyCollides(x, z, 0.65) &&
+            !nearTerminal(x, z, 4.5)
+        ) {
+            spawnX = x;
+            spawnZ = z;
+            validPosition = true;
+            break;
+        }
+    }
+
+    if (!validPosition) continue;
+
+    g.position.set(
+        spawnX,
+        0.95 + Math.random() * 0.25,
+        spawnZ
+    );
+
+    scene.add(g);
+
+    enemies.push({
+        group: g,
+        baseX: spawnX,
+        baseZ: spawnZ,
+        phase: Math.random() * Math.PI * 2,
+        speed: 3.0 + Math.random() * 1.5,
+        blockedTime: 0
+    });
+}
+const spawnPlatform = parkourPlatforms[0]
+const player = {
+    x: spawnPlatform.x,
+    z: spawnPlatform.z,
+    y: spawnPlatform.top + 1.7,
+    yaw: Math.PI,
+    pitch: 0,
+    health: 100,
+    speed: 5.4,
+
+    velocityY: 0,
+    gravity: 20,
+    jumpForce: 9.5,
+    grounded: true
+};
+camera.position.set(player.x, player.y, player.z);
+/* ---- Checkpoints: completing a terminal saves a respawn point next to it ---- */
+const defaultCheckpoint = { x: player.x, z: player.z, y: player.y, label: "START" };
+let checkpoint = { ...defaultCheckpoint };
+function saveCheckpoint(t) {
+    let dx = player.x - t.pos.x, dz = player.z - t.pos.z;
+    const d = Math.hypot(dx, dz);
+    if (d < 0.01) { dx = 0; dz = 1; } else { dx /= d; dz /= d; }
+    const off = Math.min(Math.max(d, 1.1), 1.3);   /* stay on the platform, beside the terminal model */
+    checkpoint = { x: t.pos.x + dx * off, z: t.pos.z + dz * off, y: t.pos.y + 1.7, label: t.label.trim() };
+}
+function respawnAtCheckpoint() {
+    player.x = checkpoint.x;
+    player.z = checkpoint.z;
+    player.y = checkpoint.y;
+    player.velocityY = 0;
+    player.grounded = true;
+    camera.position.set(player.x, player.y, player.z);
+}
+
+/* ================= AUDIO: fully synthesized (Web Audio), no files needed ================= */
+const audio=(()=>{
+ let ctx=null,master,musicGain,sfxGain,echoIn,noiseBuf,timer=null,mode="off",step=0,nextTime=0,muted=false;
+ try{muted=localStorage.getItem("mnemo-muted")==="1"}catch(e){}
+ const M=n=>440*Math.pow(2,(n-69)/12);
+ const label=()=>{const b=document.getElementById("snd");if(b){b.textContent=muted?"🔇":"🔊";b.title=muted?"Sound off (M)":"Sound on (M)"}};
+ function init(){
+  if(ctx)return true;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  ctx=new AC();
+  master=ctx.createGain();master.gain.value=muted?0:.8;master.connect(ctx.destination);
+  musicGain=ctx.createGain();musicGain.gain.value=.5;musicGain.connect(master);
+  sfxGain=ctx.createGain();sfxGain.gain.value=.9;sfxGain.connect(master);
+  echoIn=ctx.createGain();const dl=ctx.createDelay(1);dl.delayTime.value=.3;const fb=ctx.createGain();fb.gain.value=.38;
+  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2200;
+  echoIn.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(musicGain);
+  noiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  document.addEventListener("visibilitychange",()=>{if(!ctx)return;document.hidden?ctx.suspend():ctx.resume()});
+  return true;
+ }
+ function tone(f,t,d,o={}){
+  const osc=ctx.createOscillator();osc.type=o.type||"sine";osc.frequency.setValueAtTime(f,t);
+  if(o.slide)osc.frequency.exponentialRampToValueAtTime(o.slide,t+d);
+  if(o.detune)osc.detune.value=o.detune;
+  let node=osc;if(o.lp){const fl=ctx.createBiquadFilter();fl.type="lowpass";fl.frequency.value=o.lp;osc.connect(fl);node=fl}
+  const g=ctx.createGain(),a=o.attack??.01,v=o.gain??.1,r=o.release??.1;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+Math.max(a,d));g.gain.exponentialRampToValueAtTime(.0001,t+d+r);
+  node.connect(g);g.connect(o.dest||musicGain);
+  if(o.echo){const s=ctx.createGain();s.gain.value=o.echo;g.connect(s);s.connect(echoIn)}
+  osc.start(t);osc.stop(t+d+r+.05);
+ }
+ function noise(t,d,o={}){
+  const src=ctx.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+  const f=ctx.createBiquadFilter();f.type=o.type||"bandpass";f.frequency.setValueAtTime(o.freq||2000,t);f.Q.value=o.q||1;
+  if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+d);
+  const g=ctx.createGain(),v=o.gain??.2;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(o.attack??.005));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  src.connect(f);f.connect(g);g.connect(o.dest||musicGain);src.start(t);src.stop(t+d+.05);
+ }
+ function kick(t,v=.85){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g);g.connect(musicGain);o.start(t);o.stop(t+.32)}
+ const hat=(t,v=.1)=>noise(t,.05,{type:"highpass",freq:7500,gain:v});
+ const clap=(t)=>noise(t,.16,{freq:1700,q:.8,gain:.3});
+ /* A-minor synthwave for exploring, C-major energetic loop for the victory */
+ const AMB={bpm:100,chords:[[57,60,64],[53,57,60],[60,64,67],[55,59,62]],bass:[33,29,36,31]};
+ const VIC={bpm:124,chords:[[60,64,67,72],[55,59,62,67],[57,60,64,69],[53,57,60,65]],bass:[36,31,33,29],
+  lead:[[72,0,76,0,79,0,76,0,72,0,76,0,84,0,79,0],[71,0,74,0,79,0,74,0,71,0,74,0,83,0,79,0],[69,0,72,0,76,0,72,0,69,0,72,0,81,0,76,0],[65,0,69,0,72,0,69,0,65,0,69,0,77,0,72,0]]};
+ function sched(i,t){
+  const s=i%16,bar=Math.floor(i/16)%4;
+  if(mode==="ambient"){
+   const c=AMB.chords[bar],root=AMB.bass[bar];
+   if(s===0)c.forEach((n,k)=>tone(M(n),t,2.2,{type:"sawtooth",lp:900,gain:.035,attack:.6,release:.6,detune:k*6-6,echo:.3}));
+   if(s%2===0)tone(M(root),t,.17,{type:"sawtooth",lp:320,gain:.2,release:.05});
+   tone(M(c[[0,1,2,1,0,1,2,1][s%8]]+12),t,.11,{type:"square",lp:1900,gain:.03,echo:.5,release:.05});
+   if(s%4===0)kick(t,.6);if(s%4===2)hat(t,.07);
+  }else if(mode==="victory"){
+   const c=VIC.chords[bar],root=VIC.bass[bar],h=VIC.lead[bar][s];
+   if(s===0)c.forEach(n=>tone(M(n),t,1.8,{type:"sawtooth",lp:1400,gain:.04,attack:.05,release:.4,echo:.25}));
+   tone(M(root),t,.12,{type:"sawtooth",lp:420,gain:.22,release:.04});
+   tone(M(c[s%4]+12),t,.08,{type:"square",lp:2600,gain:.028,echo:.4,release:.04});
+   if(h)tone(M(h),t,.24,{type:"sawtooth",lp:3400,gain:.06,echo:.55,release:.12});
+   if(s%4===0)kick(t,.8);if(s===4||s===12)clap(t);if(s%2===0)hat(t,.09);
+  }
+ }
+ const stepDur=()=>60/(mode==="victory"?VIC.bpm:AMB.bpm)/4;
+ function pump(){if(!ctx||mode==="off")return;while(nextTime<ctx.currentTime+.25){sched(step,nextTime);nextTime+=stepDur();step++}}
+ function setMode(m,delay=0){
+  mode=m;step=0;if(!ctx)return;nextTime=ctx.currentTime+.06+delay;
+  musicGain.gain.cancelScheduledValues(ctx.currentTime);musicGain.gain.setTargetAtTime(m==="off"?0:.5,ctx.currentTime,m==="off"?.35:.05);
+  if(!timer)timer=setInterval(pump,40);
+ }
+ const play=fn=>{if(ctx&&ctx.state!=="closed")fn(ctx.currentTime+.02)};
+ label();
+ return{
+  start(){if(!init())return;ctx.resume();setMode("ambient")},
+  toggle(){muted=!muted;try{localStorage.setItem("mnemo-muted",muted?"1":"0")}catch(e){}if(ctx)master.gain.setTargetAtTime(muted?0:.8,ctx.currentTime,.05);label()},
+  shard(){play(t=>[79,84,91].forEach((n,k)=>tone(M(n),t+k*.08,.12,{type:"triangle",gain:.16,echo:.5,dest:sfxGain})))},
+  hit(){play(t=>{noise(t,.4,{type:"lowpass",freq:1800,to:150,gain:.6,dest:sfxGain});tone(120,t,.3,{type:"sawtooth",slide:35,gain:.35,dest:sfxGain})})},
+  pop(){play(t=>noise(t,.12,{freq:2600+Math.random()*1800,q:1.2,gain:.09,dest:sfxGain}))},
+  fail(){play(t=>{setMode("off");[57,55,52,45].forEach((n,k)=>tone(M(n),t+k*.28,.3,{type:"sawtooth",lp:900,gain:.14,slide:M(n)*.97,dest:sfxGain,echo:.3}))})},
+  victory(){play(t=>{
+   setMode("victory",1.5);
+   noise(t,.7,{type:"bandpass",freq:300,to:7000,q:2,gain:.25,attack:.5,dest:sfxGain});
+   [72,76,79,84].forEach((n,k)=>tone(M(n),t+.55+k*.1,.16,{type:"square",lp:3500,gain:.09,echo:.5,dest:sfxGain}));
+   [72,76,79,84,88].forEach((n,k)=>tone(M(n),t+.95,1.5,{type:"sawtooth",lp:3000,gain:.06,detune:k*5-10,attack:.02,release:.8,echo:.5,dest:sfxGain}));
+   kick(t+.95,1);clap(t+.95);
+  })}
+ };
+})();
+$("snd").onclick=e=>{e.stopPropagation();audio.toggle()};
+
+/* ================= VICTORY: cinematic fly-around, fireworks and shockwaves ================= */
+let victory=false,victoryT=0,burstTimer=0;
+const bursts=[],shockwaves=[];
+const dotTex=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"#fff");g.addColorStop(.25,"rgba(255,255,255,.85)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const burstColors=[0xff35c8,0x56efff,0xffd477,0x80ffc2,0x9b35ff];
+const CORE_WORLD=new THREE.Vector3(15,6.2,17);
+function spawnBurst(x,y,z,color,n=110){
+ const pos=new Float32Array(n*3),vel=[];
+ for(let i=0;i<n;i++){pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z;const u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u),sp=2.5+Math.random()*3.5;vel.push(Math.cos(th)*r*sp,u*sp,Math.sin(th)*r*sp)}
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ const m=new THREE.PointsMaterial({color,size:.34,map:dotTex,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false});
+ const pts=new THREE.Points(g,m);pts.frustumCulled=false;scene.add(pts);
+ bursts.push({pts,vel,life:0,max:2+Math.random()*.6});audio.pop();
+}
+function spawnShockwave(delay){
+ const m=new THREE.Mesh(new THREE.TorusGeometry(1,.06,8,72),new THREE.MeshBasicMaterial({color:delay>.3?0xff35c8:0x56efff,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));
+ m.position.copy(CORE_WORLD);m.rotation.x=Math.PI/2;m.visible=false;scene.add(m);shockwaves.push({m,t:-delay});
+}
+function clearVictoryFx(){
+ for(const b of bursts){scene.remove(b.pts);b.pts.geometry.dispose();b.pts.material.dispose()}bursts.length=0;
+ for(const s of shockwaves){scene.remove(s.m);s.m.geometry.dispose();s.m.material.dispose()}shockwaves.length=0;
+}
+function startVictory(){
+ victory=true;victoryT=0;burstTimer=0;
+ document.body.classList.add("victory");
+ for(const id of ["win-banner","flash"]){const el=document.getElementById(id);el.classList.remove("show","go");void el.offsetWidth;el.classList.add(id==="flash"?"go":"show")}
+ enemies.forEach(e=>e.group.visible=false);
+ spawnShockwave(0);spawnShockwave(.3);spawnShockwave(.6);
+ for(let i=0;i<5;i++)spawnBurst(CORE_WORLD.x+(Math.random()-.5)*4,CORE_WORLD.y+1+Math.random()*2,CORE_WORLD.z+(Math.random()-.5)*4,burstColors[i%5],140);
+ audio.victory();
+}
+function stopVictory(){
+ victory=false;document.body.classList.remove("victory");
+ document.getElementById("win-banner").classList.remove("show");document.getElementById("flash").classList.remove("go");
+ clearVictoryFx();enemies.forEach(e=>e.group.visible=true);
+}
+function updateVictory(dt){
+ victoryT+=dt;
+ const a=victoryT*.32+Math.PI*.9,r=7.5;
+ const tx=Math.max(-19.3,Math.min(19.3,CORE_WORLD.x+Math.cos(a)*r)),tz=Math.max(-19.3,Math.min(19.3,CORE_WORLD.z+Math.sin(a)*r)),ty=9+Math.sin(victoryT*.8)*.5;
+ camera.position.lerp(new THREE.Vector3(tx,ty,tz),1-Math.exp(-dt*2.2));camera.lookAt(CORE_WORLD);
+ burstTimer-=dt;
+ if(burstTimer<=0){burstTimer=.3+Math.random()*.3;spawnBurst(THREE.MathUtils.clamp(CORE_WORLD.x+(Math.random()-.5)*16,-18,18),5+Math.random()*4.5,THREE.MathUtils.clamp(CORE_WORLD.z+(Math.random()-.5)*16,-18,18),burstColors[Math.floor(Math.random()*burstColors.length)])}
+ for(let i=bursts.length-1;i>=0;i--){
+  const b=bursts[i];b.life+=dt;const p=b.pts.geometry.attributes.position.array,damp=Math.pow(.4,dt);
+  for(let k=0;k<b.vel.length;k+=3){b.vel[k]*=damp;b.vel[k+1]=b.vel[k+1]*damp-3.5*dt;b.vel[k+2]*=damp;p[k]+=b.vel[k]*dt;p[k+1]+=b.vel[k+1]*dt;p[k+2]+=b.vel[k+2]*dt}
+  b.pts.geometry.attributes.position.needsUpdate=true;b.pts.material.opacity=Math.max(0,1-Math.pow(b.life/b.max,2));
+  if(b.life>=b.max){scene.remove(b.pts);b.pts.geometry.dispose();b.pts.material.dispose();bursts.splice(i,1)}
+ }
+ for(let i=shockwaves.length-1;i>=0;i--){
+  const s=shockwaves[i];s.t+=dt;if(s.t<0)continue;s.m.visible=true;
+  const k=s.t/1.9,sc=1+k*28;s.m.scale.set(sc,sc,1);s.m.material.opacity=.9*Math.max(0,1-k);
+  if(k>=1){scene.remove(s.m);s.m.geometry.dispose();s.m.material.dispose();shockwaves.splice(i,1)}
+ }
+}
+let locked=false,active=false,paused=true,finished=false,time=180,last=performance.now(),lastHit=0,toastTimer=0;
+const down={};const clock=new THREE.Clock();
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function showToast(s){$("toast").textContent=s;$("toast").style.display="block";toastTimer=2.2}
+function showDeathNotification(health) {
+    const oldNotification = $("death-notification");
+
+    if (oldNotification) {
+        oldNotification.remove();
+    }
+
+    const notification = document.createElement("div");
+    notification.id = "death-notification";
+
+    notification.innerHTML = `
+        <h2>YOU WERE KILLED!</h2>
+        <p>HOSTILE VIRUS DETECTED</p>
+        <p>ARCHIVIST RESPAWNING...</p>
+        <p style="color:#80ffc2">CHECKPOINT: ${checkpoint.label}</p>
+        <p style="color:#ff526d;margin-top:10px">
+            REMAINING INTEGRITY: ${health}%
+        </p>
+    `;
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+        notification.remove();
+    }, 2500);
+}
+function setHud(){$("timer").textContent=String(Math.floor(time/60)).padStart(2,"0")+":"+String(Math.floor(time%60)).padStart(2,"0");$("shards").textContent=terminals.filter(t=>t.done).length+" / 3";$("integrity").textContent=player.health+"%";$("integrity").style.color=player.health<40?"#ff526d":"#e9f7ff"}
+function unlockPointer(){renderer.domElement.requestPointerLock?.()}
+document.addEventListener("pointerlockchange",()=>{locked=document.pointerLockElement===renderer.domElement});
+document.addEventListener("mousemove",e=>{if(!locked||!active||paused)return;player.yaw-=e.movementX*.0022;player.pitch=clamp(player.pitch-e.movementY*.0018,-1.1,1.1)});
+window.addEventListener("keydown", e => {
+    down[e.code] = true;
+    if (e.code === "KeyM") audio.toggle();
+
+    if (
+        e.code === "Space" &&
+        active &&
+        !paused &&
+        !player.grounded
+    ) return;
+
+    if (
+        e.code === "Space" &&
+        active &&
+        !paused &&
+        player.grounded
+    ) {
+        player.velocityY = player.jumpForce;
+        player.grounded = false;
+    }
+
+    if (e.code === "Escape" && locked) {
+        document.exitPointerLock();
+    }
+
+    if (e.code === "KeyE" && active && !paused) {
+        interact();
+    }
+});
+window.addEventListener("keyup",e=>down[e.code]=false);
+window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+
+    renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio || 1, 1.75)
+    );
+
+    renderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
+});
+function collides(x, z) {
+
+    const r = 0.42;
+
+    if (
+        Math.abs(x) > 19.5 ||
+        Math.abs(z) > 19.5
+    ) return true;
+
+    const feet = player.y - 1.7;
+    const head = player.y + 0.15;
+
+    for (const o of obstacles) {
+
+        if (feet >= o.h || head <= 0) {
+            continue;
+        }
+
+        if (
+            x + r > o.x - o.w / 2 &&
+            x - r < o.x + o.w / 2 &&
+            z + r > o.z - o.d / 2 &&
+            z - r < o.z + o.d / 2
+        ) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function moveEnemy(enemy, dx, dz) {
+    const radius = 0.65;
+    const steps = Math.max(
+        1,
+        Math.ceil(Math.hypot(dx, dz) / 0.08)
+    );
+
+    const stepX = dx / steps;
+    const stepZ = dz / steps;
+
+    let moved = false;
+
+    for (let i = 0; i < steps; i++) {
+
+        const nextX = enemy.group.position.x + stepX;
+        const nextZ = enemy.group.position.z + stepZ;
+
+        if (
+            !enemyCollides(nextX, nextZ, radius) &&
+            !nearTerminal(nextX, nextZ, 4.5)
+        ) {
+            enemy.group.position.x = nextX;
+            enemy.group.position.z = nextZ;
+            moved = true;
+            continue;
+        }
+
+        if (
+            !enemyCollides(nextX, enemy.group.position.z, radius) &&
+            !nearTerminal(nextX, enemy.group.position.z, 4.5)
+        ) {
+            enemy.group.position.x = nextX;
+            moved = true;
+        }
+
+        if (
+            !enemyCollides(enemy.group.position.x, nextZ, radius) &&
+            !nearTerminal(enemy.group.position.x, nextZ, 4.5)
+        ) {
+            enemy.group.position.z = nextZ;
+            moved = true;
+        }
+    }
+
+    return moved;
+}
+
+function roamEnemy(enemy, dt) {
+
+    if (enemy.speed === undefined) {
+        enemy.speed = 3.5;
+        enemy.blockedTime = 0;
+        enemy.targetX = enemy.group.position.x;
+        enemy.targetZ = enemy.group.position.z;
+        findEnemyWaypoint(enemy);
+    }
+
+    enemy.speed = Math.min(9.5, enemy.speed + dt * 0.12);
+
+    const dx = enemy.targetX - enemy.group.position.x;
+    const dz = enemy.targetZ - enemy.group.position.z;
+
+    const distance = Math.hypot(dx, dz);
+
+    if (distance < 0.45) {
+        findEnemyWaypoint(enemy);
+        enemy.blockedTime = 0;
+        return;
+    }
+
+    const step = Math.min(enemy.speed * dt, distance);
+
+    const oldX = enemy.group.position.x;
+    const oldZ = enemy.group.position.z;
+
+    const moved = moveEnemy(
+        enemy,
+        (dx / distance) * step,
+        (dz / distance) * step
+    );
+
+    const actualMovement = Math.hypot(
+        enemy.group.position.x - oldX,
+        enemy.group.position.z - oldZ
+    );
+
+    if (!moved || actualMovement < step * 0.25) {
+        enemy.blockedTime += dt;
+    } else {
+        enemy.blockedTime = 0;
+    }
+
+    if (enemy.blockedTime > 0.45) {
+        findEnemyWaypoint(enemy);
+        enemy.blockedTime = 0;
+    }
+}
+function enemyCollides(x, z, radius = 0.65) {
+    if (Math.abs(x) > 19.5 - radius || Math.abs(z) > 19.5 - radius) {
+        return true;
+    }
+
+    for (const o of obstacles) {
+        const closestX = Math.max(o.x - o.w / 2, Math.min(x, o.x + o.w / 2));
+        const closestZ = Math.max(o.z - o.d / 2, Math.min(z, o.z + o.d / 2));
+
+        const dx = x - closestX;
+        const dz = z - closestZ;
+
+        if (dx * dx + dz * dz < radius * radius) {
+            return true;
+        }
+    }
+
+    return false;
+}
+function nearTerminal(x, z, safeRadius = 4.5) {
+    return terminals.some(t => {
+        const distance = Math.hypot(
+            x - t.pos.x,
+            z - t.pos.z
+        );
+
+        return distance < safeRadius;
+    });
+}
+function findEnemyWaypoint(enemy) {
+
+    const currentX = enemy.group.position.x;
+    const currentZ = enemy.group.position.z;
+
+    for (let attempt = 0; attempt < 120; attempt++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = THREE.MathUtils.randFloat(2.5, 7);
+
+        const x = THREE.MathUtils.clamp(
+            currentX + Math.cos(angle) * distance,
+            -18,
+            18
+        );
+
+        const z = THREE.MathUtils.clamp(
+            currentZ + Math.sin(angle) * distance,
+            -18,
+            18
+        );
+
+        if (
+            enemyCollides(x, z, 0.55) ||
+            nearTerminal(x, z, 3.0)
+        ) {
+            continue;
+        }
+
+        const dx = x - currentX;
+        const dz = z - currentZ;
+
+        let reachable = true;
+
+        for (let j = 1; j <= 12; j++) {
+
+            const testX = currentX + dx * j / 12;
+            const testZ = currentZ + dz * j / 12;
+
+            if (
+                enemyCollides(testX, testZ, 0.55) ||
+                nearTerminal(testX, testZ, 3.0)
+            ) {
+                reachable = false;
+                break;
+            }
+        }
+
+        if (reachable) {
+            enemy.targetX = x;
+            enemy.targetZ = z;
+            return;
+        }
+    }
+
+    const directions = [
+        [1, 0], [-1, 0],
+        [0, 1], [0, -1],
+        [1, 1], [-1, 1],
+        [1, -1], [-1, -1]
+    ];
+
+    for (const [dx, dz] of directions.sort(() => Math.random() - 0.5)) {
+
+        const x = currentX + dx * 2;
+        const z = currentZ + dz * 2;
+
+        if (
+            Math.abs(x) > 18 ||
+            Math.abs(z) > 18 ||
+            enemyCollides(x, z, 0.55) ||
+            nearTerminal(x, z, 3.0)
+        ) {
+            continue;
+        }
+
+        enemy.targetX = x;
+        enemy.targetZ = z;
+        return;
+    }
+
+    enemy.targetX = currentX;
+    enemy.targetZ = currentZ;
+}
+
+
+function move(dt) {
+    let f = (down.KeyW || down.KeyZ || down.ArrowUp ? 1 : 0)
+          - (down.KeyS || down.ArrowDown ? 1 : 0);
+
+    let s = (down.KeyD || down.ArrowRight ? 1 : 0)
+          - (down.KeyA || down.KeyQ || down.ArrowLeft ? 1 : 0);
+
+    const len = Math.hypot(f, s) || 1;
+    f /= len;
+    s /= len;
+
+    const speed = player.speed *
+        (down.ShiftLeft || down.ShiftRight ? 1.55 : 1);
+
+    const forward = new THREE.Vector3(
+        -Math.sin(player.yaw), 0, -Math.cos(player.yaw)
+    );
+
+    const right = new THREE.Vector3(
+        Math.cos(player.yaw), 0, -Math.sin(player.yaw)
+    );
+
+    const dx = (forward.x * f + right.x * s) * speed * dt;
+    const dz = (forward.z * f + right.z * s) * speed * dt;
+
+    if (!collides(player.x + dx, player.z)) {
+        player.x += dx;
+    }
+
+    if (!collides(player.x, player.z + dz)) {
+        player.z += dz;
+    }
+
+    const previousPlayerY = player.y;
+    const previousFeet = previousPlayerY - 1.7;
+
+    player.velocityY -= player.gravity * dt;
+    player.y += player.velocityY * dt;
+
+    let currentFeet = player.y - 1.7;
+    let hitUnderside = false;
+
+if (player.velocityY > 0) {
+
+    const previousHead = previousPlayerY + 0.15;
+    const currentHead = player.y + 0.15;
+
+    for (const p of parkourPlatforms) {
+
+        const bottom = p.top - p.thickness;
+
+        const insidePlatform = parkourContains(
+            player.x,
+            player.z,
+            p,
+            -0.05
+        );
+
+        if (
+            insidePlatform &&
+            previousHead <= bottom &&
+            currentHead >= bottom
+        ) {
+
+            player.y = bottom - 0.15;
+            player.velocityY = 0;
+
+            hitUnderside = true;
+            break;
+        }
+    }
+}
+
+let landedOnPlatform = false;
+
+if (!hitUnderside && player.velocityY <= 0) {
+
+    currentFeet = player.y - 1.7;
+
+    for (const p of parkourPlatforms) {
+
+        const insidePlatform = parkourContains(
+            player.x,
+            player.z,
+            p,
+            -0.12
+        );
+
+        const crossedPlatform =
+            previousFeet >= p.top - 0.08 &&
+            currentFeet <= p.top;
+
+        if (insidePlatform && crossedPlatform) {
+
+            player.y = p.top + 1.7;
+            player.velocityY = 0;
+            player.grounded = true;
+
+            landedOnPlatform = true;
+            break;
+        }
+    }
+
+    if (!landedOnPlatform) {
+
+        for (const wall of obstacles) {
+
+            const wallHeight = wall.h ?? 4.5;
+
+            const insideWallTop =
+                Math.abs(player.x - wall.x) <= wall.w / 2 + 0.2 &&
+                Math.abs(player.z - wall.z) <= wall.d / 2 + 0.2;
+
+            const crossedWallTop =
+                previousFeet >= wallHeight - 0.08 &&
+                currentFeet <= wallHeight;
+
+            if (insideWallTop && crossedWallTop) {
+
+                player.y = wallHeight + 1.7;
+                player.velocityY = 0;
+                player.grounded = true;
+
+                landedOnPlatform = true;
+                break;
+            }
+        }
+    }
+}
+
+    if (!landedOnPlatform && player.y <= 1.7) {
+
+        player.y = 1.7;
+        player.velocityY = 0;
+        player.grounded = true;
+
+    } else if (!landedOnPlatform && !hitUnderside) {
+
+        player.grounded = false;
+    }
+
+    camera.position.set(player.x, player.y, player.z);
+
+    camera.rotation.order = "YXZ";
+    camera.rotation.y = player.yaw;
+    camera.rotation.x = player.pitch;
+}
+
+function closestTerminal() {
+    let best = null;
+    let dist = 3.2;
+
+    const playerFeet = player.y - 1.7;
+
+    for (const t of terminals) {
+        if (t.done) continue;
+
+        const horizontalDistance = Math.hypot(
+            t.pos.x - player.x,
+            t.pos.z - player.z
+        );
+
+        const verticalDistance = Math.abs(
+            playerFeet - t.pos.y
+        );
+
+        if (
+            horizontalDistance < dist &&
+            verticalDistance < 2.0
+        ) {
+            best = t;
+            dist = horizontalDistance;
+        }
+    }
+
+    return best;
+}
+function interact() {
+    const t = closestTerminal();
+
+    if (t) {
+        openPuzzle(t);
+        return;
+    }
+
+    const playerFeet = player.y - 1.7;
+
+    if (
+        terminals.every(t => t.done) &&
+        Math.hypot(player.x - 15, player.z - 17) < 2.5 &&
+        Math.abs(playerFeet - 3.2) < 2
+    ) {
+        $("ending").classList.add("show");
+        paused = true;
+
+        if (locked) {
+            document.exitPointerLock();
+        }
+
+        return;
+    }
+
+    showToast("No terminal in range. Reach the final platform.");
+}
+function tick(dt){
+ if(active&&!paused&&!finished){
+  time-=dt;if(time<=0){time=0;finish(false);return}
+  move(dt);
+if (player.y < -5) {
+
+    respawnAtCheckpoint();
+
+    player.health = Math.max(0, player.health - 10);
+
+    showToast("PARKOUR FAILED // -10% INTEGRITY");
+    audio.hit();
+
+    if (player.health <= 0) {
+    finish(false, "virus");
+    return;
+}
+}
+  enemies.forEach(e => {
+    roamEnemy(e, dt);
+
+    e.group.rotation.y += dt * 2.0;
+
+    e.group.position.y =
+    0.95 + Math.sin(performance.now() * 0.0015 + e.phase) * 0.25;
+});
+enemies.forEach(e => {
+
+    const x = e.group.position.x;
+    const z = e.group.position.z;
+
+    if (enemyCollides(x, z, 0.55)) {
+
+        findEnemyWaypoint(e);
+
+        e.blockedTime = 0;
+    }
+});
+if (performance.now() - lastHit > 1300) {
+
+    const hit = enemies.some(e => {
+
+        const dx = e.group.position.x - player.x;
+        const dz = e.group.position.z - player.z;
+        const dy = e.group.position.y - player.y;
+
+        return (
+            Math.hypot(dx, dz) < 1.15 &&
+            Math.abs(dy) < 1.25
+        );
+    });
+
+    if (hit) {
+
+        lastHit = performance.now();
+
+        player.health = Math.max(0, player.health - 20);
+        time = Math.max(0, time - 8);
+
+        showDeathNotification(player.health);
+        audio.hit();
+
+        if (player.health <= 0) {
+            finish(false, "virus");
+            return;
+        }
+
+        respawnAtCheckpoint();
+    }
+}
+
+  const t=closestTerminal();$("prompt").style.display=t?"block":"none";if(t)$("prompt").textContent="[ E ] ACCESS "+t.label;
+  else if (
+    terminals.every(t => t.done) &&
+    Math.hypot(player.x - 15, player.z - 17) < 2.5 &&
+    Math.abs((player.y - 1.7) - 3.2) < 2
+) {
+    $("prompt").style.display = "block";
+    $("prompt").textContent = "[ E ] ACCESS FINAL CORE";
+}
+  if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$("toast").style.display="none"}
+  setHud();
+ }
+ if(victory)updateVictory(dt);
+ core.rotation.y+=dt*.32;core.rotation.x+=dt*.18;ring.rotation.z+=dt*.4;coreRing2.rotation.y-=dt*.55;
+ terminals.forEach((t,i)=>{t.screen.material.emissiveIntensity=1.1+Math.sin(performance.now()*.003+i)*.55;if(t.done)t.screen.material=mats.green});
+const pulse = Math.sin(performance.now() * 0.0018);
+
+purpleLight.intensity = 28 + pulse * 10;
+pinkLight.intensity = 25 + Math.cos(performance.now() * 0.0014) * 9;
+blueLight.intensity = 20 + Math.sin(performance.now() * 0.002) * 8;
+
+animateParticles(dt);
+
+energyRings.forEach((r, i) => {
+    r.rotation.z += dt * (victory ? 2.5 : 1) * (i % 2 === 0 ? 0.4 : -0.55);
+    r.rotation.x += dt * 0.12;
+    r.material.opacity = 0.4 + Math.sin(performance.now() * 0.002 + i) * 0.3;
+});
+
+core.scale.setScalar((victory ? 1.5 : 1) + Math.sin(performance.now() * 0.002) * 0.055);
+coreLight.intensity = (victory ? 80 : 35) + Math.sin(performance.now() * 0.003) * 15;
+}
+function loop(now){const dt=Math.min((now-last)/1000,.05);last=now;tick(dt);renderer.render(scene,camera);requestAnimationFrame(loop)}
+function closePuzzle(){ $("puzzle").classList.remove("show");paused=false}
+function complete(id,shard){const t=terminals.find(x=>x.id===id);t.done=true;saveCheckpoint(t);audio.shard();t.screen.material=mats.green;$("puzzle").classList.remove("show");paused=false;setHud();$("mission-text").textContent="Fragment recovered: "+shard+". Find the remaining terminals.";showToast("DATA SHARD RECOVERED // "+shard+" // CHECKPOINT SAVED");if(terminals.every(x=>x.done)){$("mission-text").textContent="All shards recovered. Find the glowing central core and press E.";showToast("CORE ACCESS UNLOCKED")}}
+function openPuzzle(t){paused=true;if(locked)document.exitPointerLock();$("puzzle").classList.add("show");$("feedback").textContent="";const b=$("puzzle-body");b.innerHTML="";
+ if(t.id==="crypto")crypto(b);if(t.id==="network")network(b);if(t.id==="forensics")forensics(b)}
+function crypto(b){$("puzzle-tag").textContent="TERMINAL 02 // CRYPTOGRAPHY";$("puzzle-title").textContent="The forgotten cipher";b.innerHTML='<p>The intercepted message uses a Caesar cipher. Find the plaintext and the backward shift.</p><div class="terminal">INTERCEPTED MESSAGE: WKH NHB LV PHPRU</div><label>Shift backwards (0–25)</label><input class="field" id="shift" type="number" min="0" max="25" value="0"><div class="terminal" id="preview">Preview: WKH NHB LV PHPRU</div><button class="btn" id="solve">DECRYPT MESSAGE</button>';
+ const input=$("shift");const decode=(s,d)=>s.replace(/[A-Z]/g,ch=>String.fromCharCode((ch.charCodeAt(0)-65-d+26)%26+65));input.oninput=()=>{$("preview").textContent="Preview: "+decode("WKH NHB LV PHPRU",clamp(Number(input.value)||0,0,25))};$("solve").onclick=()=>{if(Number(input.value)===3)complete("crypto","MEMORY");else $("feedback").textContent="Incorrect shift. Remember: W becomes T."}}
+const packets=[["TELNET","23","203.0.113.45","BLOCK","Telnet is unencrypted."],["HTTPS","443","192.0.2.18","ALLOW","HTTPS uses TLS."],["HTTP-ALT","8080","203.0.113.45","BLOCK","Unexpected unencrypted web service."],["HTTPS","443","192.0.2.44","ALLOW","Legitimate HTTPS connection."],["TELNET","23","203.0.113.45","BLOCK","Telnet is prohibited."],["HTTPS","443","192.0.2.18","ALLOW","Legitimate HTTPS connection."]];
+function network(b){$("puzzle-tag").textContent="TERMINAL 03 // NETWORK SECURITY";$("puzzle-title").textContent="The phantom connection";b.innerHTML='<p>Inspect each packet. Block unencrypted services and allow HTTPS. Make six correct decisions in a row.</p><div class="terminal" id="packet"></div><div class="actions"><button class="btn alt" id="allow">ALLOW</button><button class="btn red" id="block">BLOCK</button></div>';let i=0;const render=()=>{const p=packets[i];$("packet").textContent=`PACKET ${i+1} / 6 \n SOURCE: ${p[2]} \n PROTOCOL: ${p[0]} \n DESTINATION PORT: ${p[1]} \n  \n Choose an action.`};const answer=a=>{const p=packets[i];if(a===p[3]){i++;$("feedback").textContent="Correct. "+p[4];if(i===6){complete("network","PORT 443");return}render()}else{$("feedback").textContent="Incorrect. "+p[4]+" Sequence reset.";i=0;render()}};$("allow").onclick=()=>answer("ALLOW");$("block").onclick=()=>answer("BLOCK");render()}
+function forensics(b){$("puzzle-tag").textContent="TERMINAL 01 // DIGITAL FORENSICS";$("puzzle-title").textContent="The digital crime scene";b.innerHTML='<p>Identify the IP address with repeated failed admin logins followed by a successful login.</p><div class="terminal">02:11:04  203.0.113.45  admin  LOGIN_FAILED \n 02:11:17  192.0.2.10    amira  LOGIN_SUCCESS \n 02:12:03  198.51.100.7 sami   LOGIN_FAILED \n 02:12:41  203.0.113.45  admin  LOGIN_FAILED \n 02:13:02  203.0.113.45  admin  LOGIN_SUCCESS \n 02:20:19  198.51.100.7 sami   LOGIN_SUCCESS</div><label>Suspicious IP address</label><input class="field" id="ip" placeholder="203.0.113.x"><button class="btn" id="correlate">CORRELATE EVENTS</button>';$("correlate").onclick=()=>{if($("ip").value.trim()==="203.0.113.45")complete("forensics","203.0.113.45");else $("feedback").textContent="Not confirmed. Correlate repeated failures and success for the admin account."}}
+function finish(success, ending) {
+    active = false;
+    paused = true;
+    finished = true;
+
+    if (locked) document.exitPointerLock();
+
+    $("ending").classList.remove("show");
+    if (success) {
+        startVictory();
+        setTimeout(() => { if (victory) $("result").classList.add("show", "win"); }, 2600);
+    } else {
+        $("result").classList.remove("win");
+        $("result").classList.add("show");
+        audio.fail();
+    }
+
+    if (success) {
+        $("result-title").textContent = "YOU WON! // THE ARCHIVE SURVIVES";
+
+        $("result-copy").textContent =
+            ending === "restore"
+            ? "Congratulations, Archivist! You restored MNEMOSYNE's original directive. Humanity's memories are safe."
+            : "Congratulations, Archivist! You successfully quarantined the corrupted core. The archive survived.";
+
+    } else if (ending === "virus") {
+        $("result-title").textContent = "YOU DIED // VIRUS INFECTION";
+
+        $("result-copy").textContent =
+            "A hostile virus eliminated the last archivist. Your integrity reached 0%. The archive has been lost.";
+
+    } else {
+        $("result-title").textContent = "MISSION FAILED // ARCHIVE LOST";
+
+        $("result-copy").textContent =
+            "The countdown reached zero or the archivist's integrity was depleted. The archive has been erased.";
+    }
+
+    $("result-stats").textContent =
+        `TIME REMAINING: ${Math.ceil(time)} SEC
+INTEGRITY: ${player.health}%
+DATA SHARDS: ${terminals.filter(t => t.done).length}/3
+ENDING: ${success ? ending.toUpperCase() : "FAILURE"}`;
+}
+function reset(){
+    stopVictory();$("result").classList.remove("win");
+    checkpoint={...defaultCheckpoint};
+    time=180;
+    player.health=100;
+    player.x = spawnPlatform.x;
+    player.z = spawnPlatform.z;
+    player.y = spawnPlatform.top + 1.7;
+    player.velocityY = 0;
+    player.grounded = true;
+    player.yaw=Math.PI;
+    player.pitch=0;
+    terminals.forEach(t=>{t.done=false;t.screen.material=new THREE.MeshStandardMaterial({color:t.color,emissive:t.color,emissiveIntensity:1.7,transparent:true,opacity:.78})});
+active=false;paused=true;finished=false;$("result").classList.remove("show");$("ending").classList.remove("show");$("puzzle").classList.remove("show");setHud();$("mission-text").textContent="Explore the archive. Recover all three data shards.";camera.position.set(player.x, player.y, player.z);camera.rotation.set(0,Math.PI,0)}
+$("begin").onclick=()=>{audio.start();$("intro").classList.remove("show");active=true;paused=false;unlockPointer();$("mission-text").textContent="Find the CIPHER, NETWATCH and FORENSICS terminals.";showToast("ARCHIVE BREACHED // FIND THE FIRST TERMINAL")};
+$("close-puzzle").onclick=closePuzzle;$("restore").onclick=()=>finish(true,"restore");$("contain").onclick=()=>finish(true,"quarantine");$("again").onclick=()=>{audio.start();$("intro").classList.remove("show");reset();active=true;paused=false;unlockPointer()};
+renderer.domElement.addEventListener("click",()=>{if(active&&!paused&&!locked)unlockPointer()});
+setHud();requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* Fullscreen toggle: works standalone and when embedded in the museum page (same-origin iframe). */
+(()=>{const btn=document.getElementById('fs');
+const host=window.frameElement&&window.parent!==window?window.parent.document:document;
+const target=window.frameElement||document.documentElement;
+const isFs=()=>!!host.fullscreenElement;
+btn.addEventListener('click',e=>{e.stopPropagation();(isFs()?host.exitFullscreen():target.requestFullscreen()).catch(()=>{})});
+host.addEventListener('fullscreenchange',()=>{btn.textContent=isFs()?'✕':'⛶';btn.title=isFs()?'Exit fullscreen':'Fullscreen'});
+addEventListener('keydown',e=>{if(e.code==='KeyF'&&!/INPUT|TEXTAREA/.test(e.target.tagName))btn.click()});
+})();
+</script>
+</body>
+</html>

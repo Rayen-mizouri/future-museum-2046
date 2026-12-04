@@ -1,0 +1,207 @@
+{
+  "floor": 100000,
+  "rows": [
+    {
+      "room": "Museum Entrance",
+      "path": "/",
+      "standalone": {
+        "raw": 313730,
+        "gzip": 100897
+      },
+      "newRawBytes": 313730,
+      "newGzipBytes": 100897,
+      "rawResult": {
+        "label": "First room · baseline",
+        "tone": "neutral",
+        "reduction": null
+      },
+      "gzipResult": {
+        "label": "First room · baseline",
+        "tone": "neutral",
+        "reduction": null
+      },
+      "files": [
+        {
+          "file": "index.html",
+          "raw": 879,
+          "gzip": 514
+        },
+        {
+          "file": "assets/index-BN_yWaY0.js",
+          "raw": 277800,
+          "gzip": 89580
+        },
+        {
+          "file": "assets/index-BeaNHyT-.css",
+          "raw": 24076,
+          "gzip": 6530
+        },
+        {
+          "file": "assets/Home-DDF256J1.js",
+          "raw": 5126,
+          "gzip": 1973
+        },
+        {
+          "file": "assets/entrance-EEAAs35o.svg",
+          "raw": 4809,
+          "gzip": 1664
+        },
+        {
+          "file": "assets/Timeline-DfeVHqSt.js",
+          "raw": 878,
+          "gzip": 481
+        },
+        {
+          "file": "assets/arrow-up-right-BupRvxWH.js",
+          "raw": 162,
+          "gzip": 155
+        }
+      ]
+    },
+    {
+      "room": "Technology & AI",
+      "path": "/technology",
+      "standalone": {
+        "raw": 309512,
+        "gzip": 99671
+      },
+      "newRawBytes": 6595,
+      "newGzipBytes": 2892,
+      "rawResult": {
+        "label": "Compliant · at or below floor",
+        "tone": "good",
+        "reduction": 0.9789787396806171
+      },
+      "gzipResult": {
+        "label": "Compliant · at or below floor",
+        "tone": "good",
+        "reduction": 0.9713371061577648
+      },
+      "files": [
+        {
+          "file": "assets/Technology-DhoABc00.js",
+          "raw": 2280,
+          "gzip": 1176
+        },
+        {
+          "file": "assets/Room-xVIEN_fv.js",
+          "raw": 790,
+          "gzip": 389
+        },
+        {
+          "file": "assets/Exhibits-DPdCQAo4.js",
+          "raw": 3525,
+          "gzip": 1327
+        }
+      ]
+    },
+    {
+      "room": "Climate & Environment",
+      "path": "/environment",
+      "standalone": {
+        "raw": 310960,
+        "gzip": 100319
+      },
+      "newRawBytes": 3728,
+      "newGzipBytes": 1824,
+      "rawResult": {
+        "label": "Compliant · at or below floor",
+        "tone": "good",
+        "reduction": 0.4347232752084913
+      },
+      "gzipResult": {
+        "label": "Compliant · at or below floor",
+        "tone": "good",
+        "reduction": 0.36929460580912865
+      },
+      "files": [
+        {
+          "file": "assets/Environment-B_x0yFxr.js",
+          "raw": 3728,
+          "gzip": 1824
+        }
+      ]
+    },
+    {
+      "room": "Medicine & Human Health",
+      "path": "/medicine",
+      "standalone": {
+        "raw": 309706,
+        "gzip": 99733
+      },
+      "newRawBytes": 2474,
+      "newGzipBytes": 1238,
+      "rawResult": {
+        "label": "Compliant · at or below floor",
+        "tone": "good",
+        "reduction": 0.3363733905579399
+      },
+      "gzipResult": {
+        "label": "Compliant · at or below floor",
+        "tone": "good",
+        "reduction": 0.32127192982456143
+      },
+      "files": [
+        {
+          "file": "assets/Medicine-D0AgWld0.js",
+          "raw": 2474,
+          "gzip": 1238
+        }
+      ]
+    },
+    {
+      "room": "Space & Exploration",
+      "path": "/space",
+      "standalone": {
+        "raw": 309335,
+        "gzip": 99566
+      },
+      "newRawBytes": 2103,
+      "newGzipBytes": 1071,
+      "rawResult": {
+        "label": "Compliant · at or below floor",
+        "tone": "good",
+        "reduction": 0.14995957962813256
+      },
+      "gzipResult": {
+        "label": "Compliant · at or below floor",
+        "tone": "good",
+        "reduction": 0.13489499192245558
+      },
+      "files": [
+        {
+          "file": "assets/Space-1Hk0xM9Q.js",
+          "raw": 2103,
+          "gzip": 1071
+        }
+      ]
+    },
+    {
+      "room": "The Future",
+      "path": "/future",
+      "standalone": {
+        "raw": 311454,
+        "gzip": 100407
+      },
+      "newRawBytes": 4134,
+      "newGzipBytes": 1820,
+      "rawResult": {
+        "label": "Compliant · at or below floor",
+        "tone": "good",
+        "reduction": -0.9657631954350927
+      },
+      "gzipResult": {
+        "label": "Compliant · at or below floor",
+        "tone": "good",
+        "reduction": -0.6993464052287581
+      },
+      "files": [
+        {
+          "file": "assets/Future-BuxQ9eow.js",
+          "raw": 4134,
+          "gzip": 1820
+        }
+      ]
+    }
+  ]
+}

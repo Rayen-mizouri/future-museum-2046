@@ -1,0 +1,50 @@
+[
+  {
+    "year": 2015,
+    "name": "Falcon 9 lands upright",
+    "category": "Launch",
+    "description": "A Falcon 9 first stage performed a land-based landing after launching an orbital mission.",
+    "impact": "Recovery made it possible to inspect and reuse the most expensive part of the launcher.",
+    "source": "https://www.spacex.com/vehicles/falcon-9/"
+  },
+  {
+    "year": 2015,
+    "name": "Sentinel-2A",
+    "category": "Satellites",
+    "description": "ESA launched the first Sentinel-2 optical imaging satellite for Copernicus.",
+    "impact": "Regular images help communities monitor vegetation, land use, and disasters.",
+    "source": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Sentinel-2"
+  },
+  {
+    "year": 2021,
+    "name": "Perseverance reaches Mars",
+    "category": "Planetary science",
+    "description": "NASA’s rover landed in Jezero Crater to examine Martian geology and collect samples.",
+    "impact": "Its instruments help investigate whether the crater once offered environments suitable for life.",
+    "source": "https://science.nasa.gov/mission/mars-2020-perseverance/"
+  },
+  {
+    "year": 2022,
+    "name": "Webb’s first full-color images",
+    "category": "Astronomy",
+    "description": "The Webb telescope released its first full-color images using infrared instruments.",
+    "impact": "Astronomers can study distant galaxies and observe objects hidden behind dust at visible wavelengths.",
+    "source": "https://science.nasa.gov/mission/webb/"
+  },
+  {
+    "year": 2041,
+    "name": "A lunar south pole field station",
+    "category": "Habitats",
+    "description": "Imagine a lunar research base that repairs parts locally and keeps closed loops for water.",
+    "impact": "It could teach crews how to operate with small resupply margins.",
+    "source": null
+  },
+  {
+    "year": 2046,
+    "name": "A distributed solar-system telescope",
+    "category": "Astronomy",
+    "description": "Imagine a formation of small telescopes coordinating their observations from dispersed stations.",
+    "impact": "Working together, the instruments could reveal detail beyond any one unit’s design.",
+    "source": null
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {"year":2006,"title":"The beginning of the collection","text":"The museum opens its historical window in 2006. Its first stop is the rise of the pocket computer.","path":"/technology"},
+  {"year":2007,"title":"A computer in your pocket","text":"Apple introduces the iPhone, bringing a touch interface, phone, and web browser together.","path":"/technology"},
+  {"year":2015,"title":"A rocket flies back","text":"A Falcon 9 first stage lands after an orbital launch, opening a new chapter in rocket reuse.","path":"/space"},
+  {"year":2020,"title":"A new kind of vaccine","text":"The FDA issues its first emergency use authorization for a COVID-19 vaccine, an mRNA vaccine.","path":"/medicine"},
+  {"year":2022,"title":"A deeper view of the universe","text":"The first full-color images from the James Webb Space Telescope are released.","path":"/space"},
+  {"year":2026,"title":"The edge of the archive","text":"The historical collection ends here. Beyond this point, the museum presents possible futures.","path":"/future"},
+  {"year":2035,"title":"A city that cools itself","text":"Imagine linked corridors of shade, water and vegetation designed around real heat measurements.","path":"/environment"},
+  {"year":2046,"title":"The future is in your hands","text":"Imagine progress measured by what people can do together and what they can preserve.","path":"/future"}
+]

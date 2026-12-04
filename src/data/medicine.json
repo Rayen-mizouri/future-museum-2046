@@ -1,0 +1,50 @@
+[
+  {
+    "year": 2017,
+    "name": "Kymriah and CAR-T therapy",
+    "category": "Personalized care",
+    "description": "The FDA approved Kymriah, a therapy manufactured from a patient’s own modified immune cells.",
+    "impact": "Patient-specific cell therapies opened new treatment options for certain blood cancers.",
+    "source": "https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/kymriah"
+  },
+  {
+    "year": 2018,
+    "name": "Autonomous diabetic eye screening",
+    "category": "Diagnosis",
+    "description": "The FDA permitted marketing of an AI system that checks retinal images for signs of diabetic retinopathy.",
+    "impact": "It showed how screening can reach some patients in primary care settings.",
+    "source": "https://www.accessdata.fda.gov/cdrh_docs/reviews/DEN180001.pdf"
+  },
+  {
+    "year": 2017,
+    "name": "MRI-guided radiotherapy",
+    "category": "Imaging",
+    "description": "An integrated MRI and linear accelerator received FDA clearance, bringing imaging into radiation delivery.",
+    "impact": "Clinicians can target the treatment area with soft-tissue images during treatment.",
+    "source": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K162393"
+  },
+  {
+    "year": 2018,
+    "name": "Single-port robotic surgery",
+    "category": "Surgery",
+    "description": "The FDA cleared the da Vinci SP system for certain procedures through a single entry site.",
+    "impact": "A compact multi-instrument platform can help surgeons work in narrow spaces.",
+    "source": "https://investor.intuitivesurgical.com/news-releases/news-release-details/intuitive-surgical-announces-innovative-single-port-platform-da"
+  },
+  {
+    "year": 2020,
+    "name": "An mRNA vaccine against COVID-19",
+    "category": "Prevention",
+    "description": "The FDA authorized the first COVID-19 vaccine for emergency use in December 2020. It used messenger RNA.",
+    "impact": "The vaccine demonstrated the potential of this platform for rapid development and deployment.",
+    "source": "https://www.fda.gov/news-events/press-announcements/fda-takes-key-action-fight-against-covid-19-issuing-emergency-use-authorization-first-covid-19"
+  },
+  {
+    "year": 2046,
+    "name": "Regenerative care studios",
+    "category": "Personalized care",
+    "description": "Imagine clinics that prepare personalized tissue patches and monitor recovery with the patient.",
+    "impact": "If made safe and widely accessible, these tools could expand options for tissue repair.",
+    "source": null
+  }
+]

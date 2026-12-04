@@ -1,0 +1,58 @@
+[
+  {
+    "year": 2014,
+    "name": "Singapore’s Smart Nation",
+    "category": "Cities",
+    "description": "Singapore launched a national initiative to apply digital technology to public life.",
+    "impact": "Urban services can use better information to support planning and more accessible infrastructure.",
+    "source": "https://www.smartnation.gov.sg/"
+  },
+  {
+    "year": 2021,
+    "name": "Orca direct air capture",
+    "category": "Carbon capture",
+    "description": "The Orca plant in Iceland began filtering carbon dioxide from ambient air for permanent mineral storage.",
+    "impact": "It showed one approach to durable carbon removal, with energy use and scale remaining material constraints.",
+    "source": "https://climeworks.com/plant-orca"
+  },
+  {
+    "year": 2023,
+    "name": "A record year for renewables",
+    "category": "Clean energy",
+    "description": "New global renewable electricity capacity grew rapidly, with solar photovoltaics driving much of the increase.",
+    "impact": "Cleaner electricity can limit emissions as more homes, vehicles, and industries electrify.",
+    "source": "https://www.iea.org/reports/renewables-2023/executive-summary"
+  },
+  {
+    "year": 2024,
+    "name": "Norway’s electric car shift",
+    "category": "Mobility",
+    "description": "Battery-electric vehicles accounted for nearly nine in ten new passenger car registrations in Norway.",
+    "impact": "Widespread adoption shows what can happen when vehicle supply, charging, and policy reinforce each other.",
+    "source": "https://ofv.no/registreringsstatistikk"
+  },
+  {
+    "year": 2022,
+    "name": "Automation on the farm",
+    "category": "Agriculture",
+    "description": "FAO reviewed agricultural automation tools, including precision systems for managing inputs.",
+    "impact": "Targeted application can improve the use of water, fertilizer, and labor when tools fit local conditions.",
+    "source": "https://www.fao.org/publications/fao-flagship-publications/the-state-of-food-and-agriculture/2022/en"
+  },
+  {
+    "year": 2035,
+    "name": "The sponge-city network",
+    "category": "Cities",
+    "description": "Imagine neighboring districts sharing measurements from shaded corridors, wetlands, and absorbent streets.",
+    "impact": "Residents could adapt their neighborhoods to both extreme heat and stormwater flooding.",
+    "source": null
+  },
+  {
+    "year": 2046,
+    "name": "The living coastline",
+    "category": "Restoration",
+    "description": "Imagine communities coordinating reef and wetland restoration using long-term ecological data.",
+    "impact": "A healthier coastline could protect people from storms and support biodiversity.",
+    "source": null
+  }
+]

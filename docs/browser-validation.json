@@ -1,0 +1,96 @@
+{
+  "browser": "Chromium 158.0.8127.88",
+  "cleanProfileCacheDisabled": [
+    {
+      "room": "Museum Entrance",
+      "status": "First room · baseline",
+      "currentBytes": 103758,
+      "previousBytes": null,
+      "reduction": "—",
+      "sessionBytes": 103758,
+      "warnings": []
+    },
+    {
+      "room": "Technology & AI",
+      "status": "Compliant · at or below floor",
+      "currentBytes": 4195,
+      "previousBytes": 103758,
+      "reduction": "95.96%",
+      "sessionBytes": 107953,
+      "warnings": []
+    },
+    {
+      "room": "Climate & Environment",
+      "status": "Compliant · at or below floor",
+      "currentBytes": 2126,
+      "previousBytes": 4195,
+      "reduction": "49.32%",
+      "sessionBytes": 110079,
+      "warnings": []
+    },
+    {
+      "room": "Medicine & Human Health",
+      "status": "Compliant · at or below floor",
+      "currentBytes": 1538,
+      "previousBytes": 2126,
+      "reduction": "27.66%",
+      "sessionBytes": 111617,
+      "warnings": []
+    },
+    {
+      "room": "Space & Exploration",
+      "status": "Compliant · at or below floor",
+      "currentBytes": 1373,
+      "previousBytes": 1538,
+      "reduction": "10.73%",
+      "sessionBytes": 112990,
+      "warnings": []
+    },
+    {
+      "room": "The Future",
+      "status": "Compliant · at or below floor",
+      "currentBytes": 2119,
+      "previousBytes": 1373,
+      "reduction": "-54.33%",
+      "sessionBytes": 115109,
+      "warnings": []
+    }
+  ],
+  "inDocumentRevisit": {
+    "status": "Unverified",
+    "currentBytes": 0,
+    "previousBytes": 2119,
+    "reduction": "—",
+    "sessionBytes": 115109,
+    "warnings": [
+      "Cache or already-loaded modules can lower the recorded transfer.",
+      "Some resource sizes are missing or a resource failed to load."
+    ]
+  },
+  "cacheEnabledReturn": {
+    "status": "First room · baseline",
+    "currentBytes": 1179,
+    "previousBytes": null,
+    "reduction": "—",
+    "sessionBytes": 115109,
+    "warnings": [
+      "Cache or already-loaded modules can lower the recorded transfer."
+    ]
+  },
+  "mobileViewport": "375 × 812",
+  "desktopViewport": "1440 × 950",
+  "passed": [
+    "Six routes and direct links",
+    "Timeline selection",
+    "Search and two filters",
+    "Keyboard dialog and focus restoration",
+    "Previous, next, return and restart",
+    "Mobile navigation and overflow",
+    "Sustainability choices",
+    "Future message persistence and delete",
+    "Session bytes matched independent timing totals",
+    "Default and changed EROOM floor",
+    "Cache warning on revisit and a warm document visit",
+    "No page errors or failed local requests"
+  ]
+}
